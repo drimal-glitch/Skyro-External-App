@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skyro — Vzdelávacia platforma</title>
+  <style>
+    :root {
+      --brand: #380D76;
+      --brand-2: #5B21B6;
+      --ink: #1a1030;
+      --muted: #6b6280;
+      --card: #ffffff;
+      --bg: #f5f3fb;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at 20% -10%, #4a1596 0%, var(--brand) 45%, #250851 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: 28px;
+      padding: 40px 36px 32px;
+      box-shadow: 0 24px 60px rgba(20, 4, 50, .35);
+      text-align: center;
+    }
+    .logo {
+      width: 84px; height: 84px;
+      margin: 0 auto 22px;
+      border-radius: 22px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 46px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    h1 { font-size: 24px; letter-spacing: -.02em; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 15px; margin-bottom: 26px; }
+    .field { text-align: left; margin-bottom: 16px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+    .field input {
+      width: 100%; padding: 12px 14px; font-size: 15px;
+      border: 1px solid #e2ddef; border-radius: 12px; background: #faf9fe;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .field input:focus { outline: none; border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(91,33,182,.15); }
+    .btn {
+      width: 100%; padding: 13px; font-size: 15px; font-weight: 600;
+      color: #fff; background: var(--brand); border: 0; border-radius: 12px;
+      cursor: pointer; transition: background .15s, transform .05s;
+    }
+    .btn:hover { background: var(--brand-2); }
+    .btn:active { transform: translateY(1px); }
+    .foot { margin-top: 20px; font-size: 13px; color: var(--muted); }
+    .foot a { color: var(--brand-2); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo">S</div>
+    <h1>Skyro</h1>
+    <p class="sub">Vzdelávacia platforma pre externé štúdium</p>
+
+    <form onsubmit="event.preventDefault(); alert('Vitajte v Skyro!');">
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" placeholder="meno@skola.sk" required>
+      </div>
+      <div class="field">
+        <label for="pass">Heslo</label>
+        <input id="pass" type="password" placeholder="••••••••" required>
+      </div>
+      <button class="btn" type="submit">Prihlásiť sa</button>
+    </form>
+
+    <p class="foot">Nemáte účet? <a href="#">Zaregistrujte sa</a></p>
+  </main>
+</body>
+</html>
