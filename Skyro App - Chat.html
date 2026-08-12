@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skyro — Chat</title>
+  <link rel="stylesheet" href="assets/app.css">
+  <style>
+    html,body{height:100%;overflow:hidden}
+    .app{height:100vh}
+    .main{height:100vh;overflow:hidden}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- ══════ SIDEBAR ══════ -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-mark">S</div>
+        <div class="logo-name">Sky<span>ro</span></div>
+      </div>
+
+      <div class="nav-section">Menu</div>
+      <nav class="nav">
+        <a class="nav-item" href="Skyro App - Dashboard.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Prehľad
+        </a>
+        <a class="nav-item active" href="Skyro App - Chat.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Chat
+          <span class="nav-badge">3</span>
+        </a>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 3v5h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Učebné materiály
+        </a>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Pokrok
+        </a>
+      </nav>
+
+      <div class="nav-section" style="margin-top:22px">Iné</div>
+      <nav class="nav">
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 6.4 19.4l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 12H4.5a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 6.4 6.4l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 12 4.6V4.5a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 12H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Nastavenia
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sb-user">
+        <div class="avatar av-md" style="background:var(--av-violet)">JK</div>
+        <div class="sb-user-meta">
+          <div class="sb-user-name">Ján Kováč</div>
+          <div class="sb-user-role">Externý študent</div>
+        </div>
+        <svg class="sb-user-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 9l4-4 4 4M16 15l-4 4-4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </aside>
+
+    <!-- ══════ CHAT ══════ -->
+    <main class="main">
+      <div class="chat-wrap">
+        <!-- Thread list -->
+        <section class="chat-list">
+          <div class="chat-list-head">
+            <h2>Správy</h2>
+            <div class="chat-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+              <input placeholder="Hľadať konverzácie…">
+            </div>
+          </div>
+          <div class="thread-scroll">
+            <div class="thread active">
+              <div class="thread-av">
+                <div class="thread-bot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="11.5" r="1" fill="currentColor"/><circle cx="14.5" cy="11.5" r="1" fill="currentColor"/></svg></div>
+                <span class="online-dot"></span>
+              </div>
+              <div class="thread-body">
+                <div class="thread-top">
+                  <div class="thread-name">Skyro Asistent <span class="role-tag role-ai">AI</span></div>
+                  <div class="thread-time">10:24</div>
+                </div>
+                <div class="thread-preview">Jasné! Slovník v Pythone je dátová štruktúra…</div>
+              </div>
+            </div>
+
+            <div class="thread">
+              <div class="thread-av">
+                <div class="thread-bot" style="background:linear-gradient(145deg,#2B5C9E,#16161F)">EM</div>
+                <span class="online-dot"></span>
+              </div>
+              <div class="thread-body">
+                <div class="thread-top">
+                  <div class="thread-name">Ing. Eva Malá <span class="role-tag role-ins">Lektor</span></div>
+                  <div class="thread-time">9:02</div>
+                </div>
+                <div class="thread-preview">Zadanie k projektu nájdete v materiáloch.</div>
+              </div>
+            </div>
+
+            <div class="thread">
+              <div class="thread-av">
+                <div class="thread-bot" style="background:linear-gradient(145deg,#2E7D5B,#16161F)">TB</div>
+              </div>
+              <div class="thread-body">
+                <div class="thread-top">
+                  <div class="thread-name">Tomáš Bílý</div>
+                  <div class="thread-time">Ut</div>
+                </div>
+                <div class="thread-preview">Ideš na štvrtkovú konzultáciu?</div>
+                <span class="thread-unread" style="float:right;margin-top:-16px">2</span>
+              </div>
+            </div>
+
+            <div class="thread">
+              <div class="thread-av">
+                <div class="thread-bot" style="background:linear-gradient(145deg,#9E2B6B,#16161F)">ŠG</div>
+              </div>
+              <div class="thread-body">
+                <div class="thread-top">
+                  <div class="thread-name">Študijná skupina · Python</div>
+                  <div class="thread-time">Po</div>
+                </div>
+                <div class="thread-preview">Mária: Poslala som poznámky z 6. lekcie 📎</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Active conversation -->
+        <section class="chat-main">
+          <div class="chat-head">
+            <div class="thread-av">
+              <div class="thread-bot" style="width:38px;height:38px;border-radius:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="11.5" r="1" fill="currentColor"/><circle cx="14.5" cy="11.5" r="1" fill="currentColor"/></svg></div>
+              <span class="online-dot"></span>
+            </div>
+            <div class="chat-head-meta">
+              <div class="chat-head-name">Skyro Asistent <span class="role-tag role-ai">AI</span></div>
+              <div class="chat-head-status"><span class="s-dot"></span> Online · vždy k dispozícii</div>
+            </div>
+            <button class="icon-btn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button>
+          </div>
+
+          <div class="chat-body">
+            <div class="msg-day">Dnes</div>
+
+            <div class="msg">
+              <div class="msg-ava"><div class="msg-bot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+              <div>
+                <div class="bubble">Dobrý deň Ján! 👋 Vidím, že pracujete na lekcii <strong>Dátové štruktúry</strong>. S čím vám môžem pomôcť?</div>
+                <div class="msg-time">10:21</div>
+              </div>
+            </div>
+
+            <div class="msg me">
+              <div>
+                <div class="bubble">Ahoj! Nerozumiem, ako funguje slovník (<code>dict</code>) v Pythone. Vieš mi to vysvetliť?</div>
+                <div class="msg-time">10:23</div>
+              </div>
+            </div>
+
+            <div class="msg">
+              <div class="msg-ava"><div class="msg-bot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+              <div>
+                <div class="bubble">Jasné! Slovník je dátová štruktúra, ktorá ukladá dvojice <code>kľúč: hodnota</code>. Predstavte si ho ako skutočný slovník — zadáte slovo (kľúč) a dostanete definíciu (hodnotu).
+                  <div class="code-block">student = {
+    "meno": "Ján",
+    "vek": 24,
+    "kurzy": ["Python", "SQL"]
+}
+
+print(student["meno"])  # → Ján</div>
+                </div>
+                <div class="msg-time">10:24</div>
+              </div>
+            </div>
+
+            <div class="msg me">
+              <div>
+                <div class="bubble">Super, teraz to dáva zmysel! A ako pridám nový kľúč?</div>
+                <div class="msg-time">10:25</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input">
+            <button class="icon-btn" style="width:44px;height:44px"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21.4 11.05l-9.2 9.2a5 5 0 0 1-7.07-7.07l9.2-9.2a3 3 0 0 1 4.24 4.24l-9.2 9.2a1 1 0 0 1-1.42-1.42l8.5-8.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="chat-field">
+              <input placeholder="Napíšte správu asistentovi…">
+            </div>
+            <button class="send-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

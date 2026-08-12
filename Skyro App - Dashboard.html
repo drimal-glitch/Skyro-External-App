@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skyro — Prehľad</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="app">
+    <!-- ══════ SIDEBAR ══════ -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-mark">S</div>
+        <div class="logo-name">Sky<span>ro</span></div>
+      </div>
+
+      <div class="nav-section">Menu</div>
+      <nav class="nav">
+        <a class="nav-item active" href="Skyro App - Dashboard.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Prehľad
+        </a>
+        <a class="nav-item" href="Skyro App - Chat.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Chat
+          <span class="nav-badge">3</span>
+        </a>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5z" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 3v5h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Učebné materiály
+        </a>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Pokrok
+        </a>
+      </nav>
+
+      <div class="nav-section" style="margin-top:22px">Iné</div>
+      <nav class="nav">
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.17V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 6.4 19.4l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 12H4.5a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 6.4 6.4l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 12 4.6V4.5a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 12H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Nastavenia
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sb-user">
+        <div class="avatar av-md" style="background:var(--av-violet)">JK</div>
+        <div class="sb-user-meta">
+          <div class="sb-user-name">Ján Kováč</div>
+          <div class="sb-user-role">Externý študent</div>
+        </div>
+        <svg class="sb-user-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 9l4-4 4 4M16 15l-4 4-4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </aside>
+
+    <!-- ══════ MAIN ══════ -->
+    <main class="main">
+      <header class="topbar">
+        <div class="greeting">
+          <h1>Dobrý deň, Ján 👋</h1>
+          <p>Utorok, 12. august 2026 · máte naplánované 2 lekcie</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="streak-badge">🔥 7-dňová séria</div>
+          <button class="icon-btn"><span class="dot"></span>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+            Nový kurz
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Stat cards -->
+        <div class="dash-grid">
+          <div class="card stat-card gborder">
+            <div class="stat-top">
+              <div class="stat-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="stat-trend trend-up">▲ 12%</span>
+            </div>
+            <div>
+              <div class="stat-val">8</div>
+              <div class="stat-label">Aktívne kurzy</div>
+            </div>
+          </div>
+
+          <div class="card stat-card gborder">
+            <div class="stat-top">
+              <div class="stat-ico amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="stat-trend trend-up">▲ 6%</span>
+            </div>
+            <div>
+              <div class="stat-val">42<span style="font-size:16px;color:var(--text-3)"> h</span></div>
+              <div class="stat-label">Čas štúdia (mesiac)</div>
+            </div>
+          </div>
+
+          <div class="card stat-card gborder">
+            <div class="stat-top">
+              <div class="stat-ico green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="stat-trend trend-up">▲ 3</span>
+            </div>
+            <div>
+              <div class="stat-val">27</div>
+              <div class="stat-label">Dokončené lekcie</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart + gamification -->
+        <div class="dash-2col">
+          <div class="card card-pad">
+            <div class="card-head">
+              <div class="card-title">Aktivita za týždeň</div>
+              <a class="card-link">Zobraziť report</a>
+            </div>
+            <div class="chart">
+              <div class="chart-col"><div class="chart-val">1.5h</div><div class="chart-bar-wrap"><div class="chart-bar" style="height:38%"></div></div><div class="chart-x">Po</div></div>
+              <div class="chart-col"><div class="chart-val">2.2h</div><div class="chart-bar-wrap"><div class="chart-bar" style="height:55%"></div></div><div class="chart-x">Ut</div></div>
+              <div class="chart-col"><div class="chart-val">0.8h</div><div class="chart-bar-wrap"><div class="chart-bar muted" style="height:20%"></div></div><div class="chart-x">St</div></div>
+              <div class="chart-col"><div class="chart-val">3.4h</div><div class="chart-bar-wrap"><div class="chart-bar peak" style="height:85%"></div></div><div class="chart-x">Št</div></div>
+              <div class="chart-col"><div class="chart-val">2.9h</div><div class="chart-bar-wrap"><div class="chart-bar" style="height:72%"></div></div><div class="chart-x">Pi</div></div>
+              <div class="chart-col"><div class="chart-val">1.1h</div><div class="chart-bar-wrap"><div class="chart-bar muted" style="height:28%"></div></div><div class="chart-x">So</div></div>
+              <div class="chart-col"><div class="chart-val">2.0h</div><div class="chart-bar-wrap"><div class="chart-bar" style="height:50%"></div></div><div class="chart-x">Ne</div></div>
+            </div>
+          </div>
+
+          <div class="card gami gborder">
+            <div class="eyebrow">Vaša úroveň</div>
+            <div class="ring-wrap">
+              <svg width="150" height="150" viewBox="0 0 150 150">
+                <circle cx="75" cy="75" r="64" fill="none" stroke="#EEF0F5" stroke-width="12"/>
+                <circle cx="75" cy="75" r="64" fill="none" stroke="#6D28D9" stroke-width="12" stroke-linecap="round"
+                        stroke-dasharray="402" stroke-dashoffset="121" transform="rotate(-90 75 75)"/>
+              </svg>
+              <div class="ring-center">
+                <div class="ring-level">Level</div>
+                <div class="ring-num">12</div>
+                <div class="ring-sub">70% do L13</div>
+              </div>
+            </div>
+            <div class="gami-foot">
+              <span class="badge-pill">🏅 2 480 XP</span>
+              <span class="muted" style="font-size:12px">520 XP do ďalšej úrovne</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Continue + leaderboard -->
+        <div class="dash-2col-b">
+          <div class="card">
+            <div class="card-pad" style="padding-bottom:0">
+              <div class="card-head" style="margin-bottom:0">
+                <div class="card-title">Pokračovať v štúdiu</div>
+                <a class="card-link">Všetky kurzy</a>
+              </div>
+            </div>
+            <div class="continue-card">
+              <div class="continue-thumb">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="continue-body">
+                <div class="continue-cat">Programovanie</div>
+                <div class="continue-title">Základy Pythonu</div>
+                <div class="continue-meta">Lekcia 7 z 12 · Dátové štruktúry</div>
+                <div class="progress-track"><div class="progress-fill" style="width:58%"></div></div>
+                <div class="progress-row">
+                  <span class="muted" style="font-size:12px">18 min do konca lekcie</span>
+                  <span class="progress-pct">58%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-pad">
+            <div class="card-head">
+              <div class="card-title">Rebríček — August</div>
+              <a class="card-link">Celý rebríček</a>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank gold">1</div>
+              <div class="avatar av-sm" style="background:var(--av-blue)">MN</div>
+              <div class="lb-name">Mária Nováková</div>
+              <div class="lb-xp">4 210 <span>XP</span></div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank silver">2</div>
+              <div class="avatar av-sm" style="background:var(--av-green)">PS</div>
+              <div class="lb-name">Peter Szabó</div>
+              <div class="lb-xp">3 875 <span>XP</span></div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank bronze">3</div>
+              <div class="avatar av-sm" style="background:var(--av-amber)">LH</div>
+              <div class="lb-name">Lucia Horváthová</div>
+              <div class="lb-xp">3 540 <span>XP</span></div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-rank">7</div>
+              <div class="avatar av-sm" style="background:var(--av-violet)">JK</div>
+              <div class="lb-name">Ján Kováč <span class="lb-you">Vy</span></div>
+              <div class="lb-xp">2 480 <span>XP</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
