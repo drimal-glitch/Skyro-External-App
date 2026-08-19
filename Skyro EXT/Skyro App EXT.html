@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skyro — Externé štúdium</title>
+
+  <!-- Brand fonts. The design ships local Geist variable fonts (app.css @font-face);
+       here we resolve the "Geist" / "Geist Mono" families from Google Fonts so the
+       app renders in the intended type without shipping the .ttf binaries. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React 18 + in-browser Babel. No bundler: each module attaches its exports to
+       window and is transformed here, in dependency order (data → shell → screens → app). -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+
+  <script type="text/babel" src="data.jsx"></script>
+  <script type="text/babel" src="shell.jsx"></script>
+  <script type="text/babel" src="dashboard.jsx"></script>
+  <script type="text/babel" src="auth.jsx"></script>
+  <script type="text/babel" src="announcements.jsx"></script>
+  <script type="text/babel" src="materials.jsx"></script>
+  <script type="text/babel" src="plan.jsx"></script>
+  <script type="text/babel" src="lesson.jsx"></script>
+  <script type="text/babel" src="settings.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>

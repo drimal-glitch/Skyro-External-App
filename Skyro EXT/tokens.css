@@ -1,0 +1,606 @@
+/* ==========================================================================
+   Skyro App — External Student
+   Design tokens
+
+   Philosophy: focused learning environment. A dark navigational anchor,
+   a light working surface, content in cards with generous air. Colour
+   carries meaning (subjects, states), never decoration.
+
+   Light mode only. Dark mode is deliberately out of scope for this phase —
+   no empty selectors are left behind for it.
+
+   Every contrast pairing below was measured; ratios are noted inline.
+   ========================================================================== */
+
+:root {
+
+  /* ------------------------------------------------------------------
+     BRAND — raw values. Use the semantic tokens below in components,
+     not these. They exist so the brand can shift in one place.
+     ------------------------------------------------------------------ */
+
+  --brand-purple-900: #240848;
+  --brand-purple-800: #2C0A5C;
+  --brand-purple-700: #380D76;  /* primary — the sidebar, the hero card */
+  --brand-purple-600: #4A1592;
+  --brand-purple-500: #5E22B0;
+  --brand-purple-400: #8A4BD9;
+  --brand-purple-300: #BA75FF;  /* accent — icons and fills ONLY, see note */
+  --brand-purple-200: #D9B8FF;
+  --brand-purple-100: #F5EBFF;  /* light surface */
+  --brand-purple-050: #FBF7FF;
+
+  /* NOTE ON --brand-purple-300 (#BA75FF)
+     Contrast against white is 2.97:1. It fails WCAG AA for text at every
+     size. It is valid for icons, fills, borders, badges and chart
+     accents. It must never carry body copy, labels, or link text. */
+
+  /* ------------------------------------------------------------------
+     NEUTRALS — warm-shifted toward the purple so greys never read cold
+     next to the brand.
+     ------------------------------------------------------------------ */
+
+  --neutral-000: #FFFFFF;
+  --neutral-050: #FAF9FB;
+  --neutral-100: #F4F2F7;
+  --neutral-200: #E8E5EE;
+  --neutral-300: #D5D1DD;
+  --neutral-400: #A9A2B5;
+  --neutral-500: #7D7489;
+  --neutral-600: #5B5166;
+  --neutral-700: #3F3648;
+  --neutral-800: #2A2231;
+  --neutral-900: #1A1024;
+
+  /* ------------------------------------------------------------------
+     BACKGROUND
+     ------------------------------------------------------------------ */
+
+  --color-bg-primary: var(--neutral-050);       /* app working surface */
+  --color-bg-secondary: var(--neutral-000);     /* cards */
+  --color-bg-tertiary: var(--neutral-100);      /* inputs, wells, empty slots */
+  --color-bg-inverse: var(--brand-purple-700);  /* sidebar, hero card */
+  --color-bg-tint: var(--brand-purple-100);     /* unread, highlighted, selected */
+  --color-bg-tint-subtle: var(--brand-purple-050);
+
+  /* Working-surface gradient. The app background is not flat: it drifts
+     from a near-neutral grey into a faint purple haze, so the white cards
+     lift off it without needing heavier shadows. Kept extremely low
+     contrast (1.06:1 between the two stops) — it should register as
+     depth, never as a visible band. */
+  --gradient-bg-start: #F7F7F7;
+  --gradient-bg-end: #ECE8F2;
+  --gradient-bg-angle: 180deg;
+  --color-bg-gradient: linear-gradient(
+    var(--gradient-bg-angle),
+    var(--gradient-bg-start) 0%,
+    var(--gradient-bg-end) 100%
+  );
+
+  /* ------------------------------------------------------------------
+     TEXT — ratios measured against their intended background.
+     ------------------------------------------------------------------ */
+
+  --color-text-primary: var(--neutral-900);     /* 18.36:1 on white */
+  --color-text-secondary: var(--neutral-600);   /* 7.46:1 on white */
+  --color-text-tertiary: var(--neutral-500);    /* placeholder, disabled */
+  --color-text-inverse: var(--neutral-000);     /* 14.12:1 on primary */
+  --color-text-inverse-muted: var(--brand-purple-200);
+  --color-text-link: var(--brand-purple-700);   /* 14.12:1 on white */
+  --color-text-on-tint: var(--neutral-900);     /* 15.92:1 on #F5EBFF */
+  --color-text-on-tint-muted: var(--neutral-600); /* 6.47:1 on #F5EBFF */
+
+  /* ------------------------------------------------------------------
+     BORDER
+     ------------------------------------------------------------------ */
+
+  /* Borders are the exception, not the default. Cards, panels, tiles and
+     widgets are separated by surface colour and shadow. A line is drawn
+     only where it carries meaning: field affordance, focus, an empty
+     block, an active drop zone, a selected or evaluated option. */
+  --color-border-primary: var(--neutral-200);
+  --color-border-secondary: var(--neutral-100);
+  --color-border-strong: var(--neutral-300);
+  --color-border-focus: var(--brand-purple-500);
+  --color-border-inverse: rgba(255, 255, 255, 0.14);
+
+  /* ------------------------------------------------------------------
+     ACCENT / ACTION
+     ------------------------------------------------------------------ */
+
+  --color-accent-primary: var(--brand-purple-700);
+  --color-accent-primary-hover: var(--brand-purple-600);
+  --color-accent-primary-active: var(--brand-purple-800);
+  --color-accent-primary-subtle: var(--brand-purple-100);
+  --color-accent-secondary: var(--brand-purple-300);  /* fills and icons only */
+
+  /* ------------------------------------------------------------------
+     STATUS — all four measured at 5.3:1 or better on white.
+     ------------------------------------------------------------------ */
+
+  /* Two registers per status.
+
+     The -text value is the only one allowed to carry words, icons or
+     borders on a white surface; each passes AA on white.
+
+     The -fill value is the saturated companion, pitched to sit beside
+     the subject icon colours. It is a background only, and the text on
+     it is always --subject-ink. Never set --color-status-*-fill as a
+     text colour — none of them pass on white.
+
+     The -bg value is the quiet wash for banners and evaluated widget
+     states, where the surface must not compete with the message. */
+
+  --color-status-success: #1B7A4B;              /* text — 5.34:1 on white */
+  --color-status-success-fill: #8FE388;         /* fill — 9.92:1 with subject ink */
+  --color-status-success-bg: #E4F5EC;
+
+  --color-status-error: #B3261E;                /* text — 6.54:1 on white */
+  --color-status-error-fill: #FF9B93;           /* fill — 7.60:1 with subject ink */
+  --color-status-error-bg: #FCE8E7;
+
+  --color-status-warning: #8A5A00;              /* text — 5.93:1 on white */
+  --color-status-warning-fill: #FFBA58;         /* shares the amber subject hue */
+  --color-status-warning-bg: #FDF1DC;
+
+  --color-status-info: #2A5BD7;                 /* text — 5.87:1 on white */
+  --color-status-info-fill: #68CDEF;            /* shares the cyan subject hue */
+  --color-status-info-bg: #E7EEFD;
+
+  /* ------------------------------------------------------------------
+     LEARNING STATE — not started / in progress / completed.
+     Colour is never the only carrier: pair every one of these with the
+     icon or text label defined in the component layer.
+     ------------------------------------------------------------------ */
+
+  --color-state-not-started: var(--neutral-400);
+  --color-state-not-started-bg: var(--neutral-100);
+  --color-state-in-progress: var(--brand-purple-600);
+  --color-state-in-progress-bg: var(--brand-purple-100);
+  --color-state-completed: var(--color-status-success);
+  --color-state-completed-bg: var(--color-status-success-bg);
+  --color-state-unavailable: var(--neutral-300);
+  --color-state-unavailable-bg: var(--neutral-050);
+
+  /* ------------------------------------------------------------------
+     SUBJECT PALETTE — eight slots, mapped cyclically by subject index.
+
+     Each subject carries three values:
+       --icon   saturated fill, behind the subject icon
+       --tint   the same hue lightened 55% toward white, for plan blocks
+                and any large area — the saturated value is too loud at
+                block size, where five sit side by side
+       --edge   border for the tinted surface
+
+     Ink on all of these is --subject-ink (#451222), never black and
+     never the neutral text colour. Measured range: 7.9:1 to 13:1 on
+     icon fills, 11.6:1 to 14.1:1 on tints. AAA throughout.
+
+     WHY EIGHT AND NOT MORE
+     The palette is capped at eight because hue separation, not taste,
+     sets the ceiling. These eight sit 28 to 74 degrees apart around the
+     wheel. Adding a ninth forces a gap under 20 degrees, and two colours
+     that close are not two colours — a student looking at a week of
+     blocks reads them as the same subject. Colour here is functional
+     (it identifies a subject at a glance), so an indistinguishable
+     colour is a broken one.
+
+     If the school ever runs more than eight subjects in a year, the
+     answer is not more hues. It is to stop encoding the subject in
+     colour and encode something coarser instead — the thematic area, or
+     the activity type — and let the subject be carried by its name and
+     icon.
+
+     Slots 1, 2, 4 and 6 are the client-supplied values. Slots 3, 5, 7
+     and 8 were derived to fill the largest gaps in the hue ring; they
+     need client confirmation.
+
+     DELIBERATE EXCLUSIONS
+     Two hue bands are left empty on purpose. Around 115 degrees sits
+     --color-status-success-fill and around 4 degrees sits
+     --color-status-error-fill. No subject may occupy those bands, or a
+     subject block will read as a pass/fail state. The nearest subject
+     is 31 and 24 degrees clear of them respectively.
+     ------------------------------------------------------------------ */
+
+  --subject-ink: #451222;              /* 15.41:1 on white */
+
+  /* Client-supplied */
+  --subject-1-icon: #FFBA58;  --subject-1-tint: #FFE0B4;  --subject-1-edge: #C79145;
+  --subject-2-icon: #C5FD70;  --subject-2-tint: #E5FEBF;  --subject-2-edge: #9AC557;
+  --subject-4-icon: #68CDEF;  --subject-4-tint: #BBE8F8;  --subject-4-edge: #51A0BA;
+  --subject-6-icon: #E8D3FF;  --subject-6-tint: #F5EBFF;  --subject-6-edge: #B5A5C7;
+
+  /* Derived to fill the hue ring — pending client confirmation */
+  --subject-3-icon: #7FE9C3;  --subject-3-tint: #C5F5E4;  --subject-3-edge: #63B698;
+  --subject-5-icon: #9DB8FF;  --subject-5-tint: #D3DFFF;  --subject-5-edge: #7A90C7;
+  --subject-7-icon: #F5A3E8;  --subject-7-tint: #FAD6F5;  --subject-7-edge: #BF7FB5;
+  --subject-8-icon: #FFA8C5;  --subject-8-tint: #FFD8E5;  --subject-8-edge: #C7839A;
+
+  /* Neutral fallback — a subject with no colour assigned, and completed
+     blocks that should recede. Not part of the cycle. */
+  --subject-none-icon: #D5D1DD;
+  --subject-none-tint: #EDEBF1;
+  --subject-none-edge: #B4AEC0;
+
+  /* ------------------------------------------------------------------
+     OVERLAY
+     ------------------------------------------------------------------ */
+
+  --color-surface-overlay: rgba(26, 16, 36, 0.48);
+  --color-surface-scrim: rgba(26, 16, 36, 0.06);
+
+  /* ==================================================================
+     SPACING — 4px base. Balanced philosophy: enough air for cards to
+     breathe, tight enough that a dashboard holds six blocks without
+     scrolling on a 1440 viewport.
+     ================================================================== */
+
+  /* 8-POINT GRID.
+
+     Values are in absolute pixels. These tokens are mirrored into Figma,
+     which works in absolute pixels — a rem scale has to be translated by
+     hand at every step, and the translation is where drift enters. Every
+     value is a multiple of 8.
+
+     --space-1 (4px) is the only permitted half-step, reserved for optical
+     adjustments such as badge padding and icon-to-label gaps. There are no
+     other half-steps, no decimals and no odd numbers. */
+
+  --space-0: 0;
+  --space-1: 4px;     /* half-step, the only one — optical use only */
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;    /* card gap, card padding, outer content padding */
+  --space-5: 32px;
+  --space-6: 40px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 80px;
+  --space-10: 96px;
+  --space-11: 128px;
+  --space-12: 160px;
+
+  /* ==================================================================
+     TYPOGRAPHY
+
+     Geist for everything structural. Geist Mono for everything
+     measurable — durations, counts, times, metadata. The monospace is
+     a deliberate signal, not a stylistic flourish: if a number can be
+     compared or counted, it is set in mono.
+     ================================================================== */
+
+  --font-family-display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family-mono: "Geist Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+
+  /* Every size is a whole even pixel. No 13, no 15, no 22. */
+  --font-size-xs: 12px;       /* metadata, timestamps, badges */
+  --font-size-sm: 14px;       /* labels, block text, table cells */
+  --font-size-base: 16px;     /* UI default and body copy */
+  --font-size-md: 18px;       /* lead paragraphs, reader prose */
+  --font-size-lg: 20px;       /* card titles */
+  --font-size-xl: 24px;       /* section headings */
+  --font-size-2xl: 32px;      /* 32px — screen titles */
+  --font-size-3xl: 40px;    /* 40px — greeting */
+  --font-size-4xl: 48px;      /* 48px — auth brand panel */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Ratios, not lengths. Chosen so that size x ratio lands on a whole
+     even pixel at every step of the ramp: 16 x 1.5 = 24, 20 x 1.4 = 28,
+     24 x 1.5 = 36, 32 x 1.25 = 40. */
+  --line-height-tight: 1.25;    /* display and screen titles */
+  --line-height-snug: 1.4;      /* card titles, dense UI */
+  --line-height-normal: 1.5;    /* body and UI default */
+  --line-height-relaxed: 1.75;  /* reader prose and chat */
+
+  --letter-spacing-tight: -0.02em;   /* display sizes */
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.06em;     /* all-caps labels, e.g. "PONUKA" */
+
+  /* ==================================================================
+     LAYOUT
+
+     TWO DESKTOP WIDTHS.
+
+     1440 is the reference: the width the product is designed and reviewed
+     at, and the width every screen is composed for. 1920 is the Windows
+     16:9 width most students actually run, and it is NOT a stretched 1440.
+
+     At 1920, taking off the 264px sidebar leaves 1656px. Letting every
+     surface expand into it would turn cards into slabs nobody can read
+     across and the dashboard into a horizon of whitespace. So the default
+     is: content caps at --layout-content-max and centres, the surplus
+     becomes margin, and the sidebar stays pinned to the left edge outside
+     the cap.
+
+     Three surfaces are exempt, because they are working surfaces rather
+     than reading surfaces and the room genuinely improves them: the
+     lesson's two columns (~560px each at 1440, ~800px at 1920 — the
+     difference is real when the content is code), the weekly plan grid
+     (seven day columns stop cramping, short lesson titles stop
+     truncating), and the announcements master-detail (the reading panel
+     gains, the list column stays fixed). Everything else caps: a settings
+     form at 1656px is worse than one at 1440, not better.
+
+     VERTICAL is the constraint that actually bites. At 1080 the browser
+     leaves ~920px of viewport; at the 1366x768 floor it leaves ~620px.
+     The greeting, hero card and weekly plan card must all be visible at
+     620px without scrolling — announcements and the activity chart may
+     fall below the fold, the primary action may not. Nothing in the
+     product may require a viewport taller than 620px to be usable.
+     ================================================================== */
+
+  --layout-sidebar-width: 264px;          /* 33 x 8 */
+  --layout-content-max: 1440px;           /* the cap — reading surfaces */
+  --layout-content-padding: var(--space-4);
+  --layout-card-gap: var(--space-4);
+  --layout-reference-width: 1440px;       /* Mac reference */
+  --layout-wide-width: 1920px;            /* Windows 16:9 */
+  --layout-min-width: 1366px;             /* floor — holds, no redesign */
+  --layout-min-height: 620px;             /* floor — 768 screen less chrome */
+
+  --max-width-content: 68ch;              /* reader measure — the one
+                                             intentionally non-grid value,
+                                             because a reading measure is
+                                             set by characters, not pixels */
+  --max-width-wide: 1200px;
+  --max-width-page: 1920px;
+
+  --border-radius-xs: 4px;
+  --border-radius-sm: 8px;       /* inputs, badges, plan blocks */
+  --border-radius-md: 16px;      /* 16px — buttons, tiles */
+  --border-radius-lg: 24px;    /* 24px — cards */
+  --border-radius-xl: 32px;      /* 32px — hero card, sidebar */
+  --border-radius-full: 9999px;
+
+  --border-width-thin: 1px;
+  --border-width-thick: 2px;
+  --border-width-focus: 2px;
+
+  /* Surfaces are not outlined. Separation comes from the white card
+     sitting on the tinted gradient plus a soft two-layer shadow — a
+     tight contact shadow for the edge, a wider ambient one for depth.
+     Both are tinted toward the brand purple rather than neutral black,
+     so the shadow reads as part of the palette instead of dirt.
+
+     This is why the background gradient earns its place: without an
+     outline, the card needs something other than white to lift off. */
+  --shadow-sm:
+    0 1px 2px rgba(56, 13, 118, 0.05),
+    0 1px 3px rgba(56, 13, 118, 0.04);
+  --shadow-md:
+    0 1px 2px rgba(56, 13, 118, 0.05),
+    0 4px 12px rgba(56, 13, 118, 0.07);
+  --shadow-lg:
+    0 2px 4px rgba(56, 13, 118, 0.05),
+    0 12px 28px rgba(56, 13, 118, 0.10);
+  --shadow-xl:
+    0 4px 8px rgba(56, 13, 118, 0.06),
+    0 24px 56px rgba(56, 13, 118, 0.16);
+  --shadow-drag: 0 12px 32px rgba(56, 13, 118, 0.24);  /* block mid-drag */
+  --shadow-focus: 0 0 0 3px rgba(94, 34, 176, 0.28);
+
+  /* ==================================================================
+     MOTION
+     ================================================================== */
+
+  --duration-instant: 50ms;
+  --duration-fast: 150ms;     /* hover, focus, colour shifts */
+  --duration-normal: 250ms;   /* panels, dropdowns, tab changes */
+  --duration-slow: 400ms;     /* chart bars, progress fills */
+  --duration-slower: 600ms;   /* screen transitions, lesson entry */
+
+  --easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-in: cubic-bezier(0.4, 0, 1, 1);
+  --easing-out: cubic-bezier(0, 0, 0.2, 1);
+  --easing-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);  /* block snapping into a slot */
+
+  /* ==================================================================
+     BREAKPOINTS
+
+     Desktop only in this phase. sm, md and lg are recorded for a later
+     phase; nothing below xl is designed yet. xl is the floor the current
+     layout must hold at without redesign, 2xl is the Windows width.
+     ================================================================== */
+
+  --breakpoint-sm: 375px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1366px;
+  --breakpoint-2xl: 1920px;
+
+  /* ==================================================================
+     COMPONENT TOKENS
+     ================================================================== */
+
+  /* Sidebar */
+  --sidebar-bg: var(--color-bg-inverse);
+  --sidebar-item-text: var(--brand-purple-200);
+  --sidebar-item-text-active: var(--color-text-inverse);
+  --sidebar-item-bg-hover: rgba(255, 255, 255, 0.07);
+  --sidebar-item-bg-active: rgba(255, 255, 255, 0.13);
+  --sidebar-item-text-disabled: rgba(255, 255, 255, 0.34);
+  --sidebar-item-height: 48px;      /* 48px */
+  --sidebar-item-radius: var(--border-radius-md);
+
+  /* Card */
+  --card-bg: var(--color-bg-secondary);
+  --card-border: none;              /* deliberate: surfaces are not outlined */
+  --card-radius: var(--border-radius-lg);
+  --card-padding: var(--space-4);       /* 24px */
+  --card-shadow: var(--shadow-md);
+  --card-shadow-hover: var(--shadow-lg);
+
+  /* Hero card — "Continue learning" */
+  --hero-bg: var(--color-bg-inverse);
+  --hero-text: var(--color-text-inverse);
+  --hero-text-muted: var(--color-text-inverse-muted);
+  --hero-radius: var(--border-radius-xl);
+  --hero-cta-bg: var(--neutral-000);
+  --hero-cta-text: var(--brand-purple-700);
+
+  /* Plan block */
+  --block-radius: var(--border-radius-sm);
+  --block-padding: var(--space-2) var(--space-3);  /* 8px 16px */
+  --block-min-height: 56px;       /* 56px */
+  /* The dashed edge survives on exactly two things: an empty block and an
+     active drop zone. In both cases the dash means "nothing here yet" —
+     it carries information, which is the only reason to draw a line. */
+  --block-empty-border: var(--border-width-thin) dashed var(--color-border-strong);
+  --block-empty-bg: var(--color-bg-tertiary);
+  --block-empty-text: var(--color-text-tertiary);
+  --block-dragging-shadow: var(--shadow-drag);
+  --block-dropzone-bg: var(--brand-purple-100);
+  --block-dropzone-border: var(--border-width-thick) dashed var(--brand-purple-400);
+
+  /* Progress bar */
+  --progress-track-bg: var(--neutral-200);
+  --progress-fill-bg: var(--color-accent-primary);
+  --progress-fill-bg-inverse: var(--neutral-000);
+  --progress-height: 8px;        /* 8px */
+  --progress-radius: var(--border-radius-full);
+
+  /* Chart */
+  --chart-bar-active: var(--brand-purple-700);
+  --chart-bar-inactive: var(--brand-purple-100);
+  --chart-bar-radius: var(--border-radius-xs);
+  --chart-axis-text: var(--color-text-tertiary);
+
+  /* Chat */
+  --chat-bubble-student-bg: var(--brand-purple-700);
+  --chat-bubble-student-text: var(--color-text-inverse);
+  --chat-bubble-tutor-bg: var(--color-bg-secondary);
+  --chat-bubble-tutor-text: var(--color-text-primary);
+  --chat-bubble-radius: var(--border-radius-lg);
+  --chat-bubble-padding: var(--space-3) var(--space-4);  /* 16px 24px */
+  --chat-code-bg: var(--neutral-900);
+  --chat-code-text: var(--neutral-100);
+
+  /* AI Tutor widget — multiple choice and fill in the blank.
+     The explanation slot is a structural requirement, not decoration:
+     the tone principle forbids a bare verdict. */
+  --widget-bg: var(--color-bg-tint);
+  --widget-border: none;
+  --widget-radius: var(--border-radius-md);
+
+  /* Options sit as white cards on the widget's tinted surface. Selection
+     and evaluation are carried by fill plus an inset ring — an inset ring
+     is not a border: it does not occupy layout, and it appears only on
+     the state that needs it, rather than on everything by default.
+     The ring is required here, not decorative: colour alone cannot carry
+     correct/incorrect, and the accompanying icon and text do the rest. */
+  --widget-option-bg: var(--color-bg-secondary);
+  --widget-option-ring: none;
+  --widget-option-bg-selected: var(--brand-purple-100);
+  --widget-option-ring-selected: inset 0 0 0 2px var(--brand-purple-500);
+  --widget-option-bg-correct: var(--color-status-success-bg);
+  --widget-option-ring-correct: inset 0 0 0 2px var(--color-status-success);
+  --widget-option-bg-incorrect: var(--color-status-error-bg);
+  --widget-option-ring-incorrect: inset 0 0 0 2px var(--color-status-error);
+  --widget-explanation-bg: var(--color-bg-tertiary);
+  --widget-explanation-text: var(--color-text-secondary);
+
+  /* Input */
+  /* Inputs keep an edge — a field with no affordance is not a field.
+     But it is an inset ring on a recessed surface, not an outline box. */
+  --input-bg: var(--color-bg-tertiary);
+  --input-ring: inset 0 0 0 1px var(--color-border-primary);
+  --input-ring-focus: inset 0 0 0 2px var(--color-border-focus);
+  --input-radius: var(--border-radius-md);
+  --input-height: 48px;             /* 48px */
+  --input-padding: 0 var(--space-3);   /* 16px */
+  --input-text: var(--color-text-primary);
+  --input-placeholder: var(--color-text-tertiary);
+
+  /* Button */
+  --button-height: 48px;            /* 48px */
+  --button-height-sm: 40px;       /* 40px */
+  --button-radius: var(--border-radius-md);
+  --button-padding: 0 var(--space-4);   /* 24px */
+  --button-font-weight: var(--font-weight-medium);
+
+  /* Badge */
+  --badge-radius: var(--border-radius-full);
+  --badge-padding: var(--space-1) var(--space-2);  /* 4px 8px */
+  --badge-font-size: var(--font-size-xs);
+  --badge-font-weight: var(--font-weight-medium);
+
+  /* Tab */
+  --tab-text: var(--color-text-secondary);
+  --tab-text-active: var(--color-accent-primary);
+  --tab-indicator: var(--color-accent-primary);
+  --tab-indicator-height: 2px;
+
+  /* Dialog — lesson exit, block removal */
+  --dialog-bg: var(--color-bg-secondary);
+  --dialog-radius: var(--border-radius-lg);
+  --dialog-padding: var(--space-5);     /* 32px */
+  --dialog-shadow: var(--shadow-xl);
+  --dialog-max-width: 448px;        /* 448px */
+
+  /* Empty state */
+  --empty-icon-color: var(--neutral-300);
+  --empty-title-color: var(--color-text-primary);
+  --empty-body-color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  /* Solid first as a fallback, then the gradient. Fixed attachment and a
+     min-height keep the ramp anchored to the viewport rather than
+     repeating down a long page such as the announcements list. */
+  background-color: var(--color-bg-primary);
+  background-image: var(--color-bg-gradient);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numeric and time values are set in mono wherever they appear.
+   Tabular figures keep columns of durations aligned. */
+.is-measured,
+time,
+.duration,
+.count {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus is always visible. Required by the accessibility section of the
+   brief — the plan's drag and drop has a keyboard path, and a keyboard
+   path without a visible focus ring is not a path. */
+:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
